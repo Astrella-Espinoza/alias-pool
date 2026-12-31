@@ -140,8 +140,28 @@ function renderPosts() {
     const votes = votedLocal[post.id] || {};
     const card = document.createElement("div");
     card.className = "box post-card";
-    card.innerHTML = `<div class="post-header"><div><div class="post-author">${escapeHTML(post.author)}</div><div class="post-handle">${escapeHTML(post.handle)} • ${timeAgo(post.created_at)}</div></div><span class="tag ${meta.cls}">${meta.text}</span></div><div class="post-body">${escapeHTML(post.text)}</div><div class="post-actions"><button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button><button type="button" class="react-btn ${votes.same ? "voted" : ""}" data-id="${post.id}" data-type="same">Unfortunately Same (${post.same_count || 0})</button><button type="button" class="react-btn ${votes.unhinged ? "voted" : ""}" data-id="${post.id}" data-type="unhinged">Seek Help (${post.unhinged_count || 0})</button></div>`;
-    list.appendChild(card);
+    const badge = post.isPrivate
+  ? `<span class="tag" style="background:#e4e4e7">Private</span>`
+  : `<span class="tag ${meta.cls}">${meta.text}</span>`;
+
+const actions = post.isPrivate
+  ? `<button type="button" class="react-btn" data-del="${post.id}" style="background:#fda4af">Delete</button>`
+  : `<button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button>
+     <button type="button" class="react-btn ${votes.same ? "voted" : ""}" data-id="${post.id}" data-type="same">Unfortunately Same (${post.same_count || 0})</button>
+     <button type="button" class="react-btn ${votes.unhinged ? "voted" : ""}" data-id="${post.id}" data-type="unhinged">Seek Help (${post.unhinged_count || 0})</button>`;
+
+card.innerHTML = `
+  <div class="post-header">
+    <div>
+      <div class="post-author">${escapeHTML(post.author)}</div>
+      <div class="post-handle">${escapeHTML(post.handle)} • ${timeAgo(post.created_at)}</div>
+    </div>
+    ${badge}
+  </div>
+  <div class="post-body">${escapeHTML(post.text)}</div>
+  <div class="post-actions">${actions}</div>
+`;
+
   });
 }
 
