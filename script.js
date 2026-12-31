@@ -1,7 +1,8 @@
 const SUPABASE_URL = "https://jmxrtayputamhpvpayhf.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_m8x_WatKwTgaKIN2M6BCDw_zmo2Bry7";
+const SUPABASE_ANON_KEY = "sb_publishable_m8x_WatKwtgaKIN2M6BCDw_zmo2Bry7";
 
-const db = window.supabase.createClient(https://jmxrtayputamhpvpayhf.supabase.co, sb_publishable_m8x_WatKwTgaKIN2M6BCDw_zmo2Bry7);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 
 const firstNames = ["Barnaby", "Greta", "Bartholomew", "Brenda", "Reginald", "Cornelius", "Trixie", "Agatha", "Mortimer", "Ethel", "Clive", "Claudia", "Claude", "Freitag", "Dolores", "Michael", "Harry", "Barry", "Carrie", "Tristan", "Eliot", "Astrella", "Anastasia", "Sehi", "Nora", "Toby", "Seshi", "Ivan", "Justa", "Mirek", "Otis", "Ira", "Hermione", "Tommy", "Estella", "Lilliam", "Vivien", "Celeste", "Melanie", "Madonna", "Justice", "Justicia"];
 const middleNames = ['"Unlimited"', "Von", "P.", "The Unbothered", "McGee", "Q.", "O'Possum", "B.", "Dangerfield", "Mildred", "Astrella", "Alice", "Jane", "John", "Coralina", "E.", "N.", "M.", "Jean", "Seraphina", "Aurelia", "Genevieve", "Julian", "Vesper", "Wren", "Quinn", "Pleasance"];
