@@ -142,28 +142,59 @@ function renderPosts() {
     const card = document.createElement("div");
     card.className = "box post-card";
     const badge = post.isPrivate
-  ? `<span class="tag" style="background:#e4e4e7">Private</span>`
-  : `<span class="tag ${meta.cls}">${meta.text}</span>`;
-const actions = post.isPrivate
-  ? `<button type="button" class="react-btn" data-del="${post.id}" style="background:#fda4af">Delete</button>`
-  : `<button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button>
-     <button type="button" class="react-btn ${votes.same ? "voted" : ""}" data-id="${post.id}" data-type="same">Unfortunately Same (${post.same_count || 0})</button>
-     <button type="button" class="react-btn ${votes.unhinged ? "voted" : ""}" data-id="${post.id}" data-type="unhinged">Seek Help (${post.unhinged_count || 0})</button>`;
+      ? `<span class="tag" style="background:#e4e4e7">Private</span>`
+      : `<span class="tag ${meta.cls}">${meta.text}</span>`;
+    const actions = post.isPrivate
+      ? `<button type="button" class="react-btn" data-del="${post.id}" style="background:#fda4af">Delete</button>`
+      : `<button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button>
+         <button type="button" class="react-btn ${votes.same ? "voted" : ""}" data-id="${post.id}" data-type="same">Unfortunately Same (${post.same_count || 0})</button>
+         <button type="button" class="react-btn ${votes.unhinged ? "voted" : ""}" data-id="${post.id}" data-type="unhinged">Seek Help (${post.unhinged_count || 0})</button>`;
 
-card.innerHTML = `
-  <div class="post-header">
-    <div>
-      <div class="post-author">${escapeHTML(post.author)}</div>
-      <div class="post-handle">${escapeHTML(post.handle)} • ${timeAgo(post.created_at)}</div>
-    </div>
-    ${badge}
-  </div>
-  <div class="post-body">${escapeHTML(post.text)}</div>
-  <div class="post-actions">${actions}</div>
-`;
+    card.innerHTML = `
+      <div class="post-header">
+        <div>
+          <div class="post-author">${escapeHTML(post.author)}</div>
+          <div class="post-handle">${escapeHTML(post.handle)} • ${timeAgo(post.created_at)}</div>
+        </div>
+        ${badge}
+      </div>
+      <div class="post-body">${escapeHTML(post.text)}</div>
+      <div class="post-actions">${actions}</div>
+    `;
 
+    // THIS LINE WAS MISSING:
+    list.appendChild(card);
   });
 }
+
+document.getElementById("postsList").addEventListener("click", async (e) => {
+  const btn = e.target.closest(".react-btn");
+  if (!btn) return;
+
+  // Handle Delete for private posts
+  if (btn.dataset.del) {
+    const delId = Number(btn.dataset.del);
+    const saved = JSON.parse(localStorage.getItem("private_posts") || "[]").filter((p) => p.id !== delId);
+    localStorage.setItem("private_posts", JSON.stringify(saved));
+    await loadPosts();
+    return;
+  }
+
+  // Handle Votes for public posts
+  const id = Number(btn.dataset.id), type = btn.dataset.type, post = allPosts.find((p) => p.id === id);
+  if (!post) return;
+  const colMap = { valid: "valid_count", same: "same_count", unhinged: "unhinged_count" };
+  const col = colMap[type];
+  votedLocal[id] = votedLocal[id] || {};
+  const alreadyVoted = !!votedLocal[id][type];
+  const newCount = Math.max(0, (post[col] || 0) + (alreadyVoted ? -1 : 1));
+  votedLocal[id][type] = !alreadyVoted;
+  post[col] = newCount;
+  localStorage.setItem("voted_posts", JSON.stringify(votedLocal));
+  renderPosts();
+  await db.from("posts").update({ [col]: newCount }).eq("id", id);
+});
+
 
 document.getElementById("submitPostBtn").addEventListener("click", async () => {
   const input = document.getElementById("postInput"), btn = document.getElementById("submitPostBtn"), text = input.value.trim();
