@@ -124,7 +124,7 @@ document.getElementById("switchIdentityBtn")?.addEventListener("click", () => {
 
 async function loadPosts() {
   showStatus("Loading entries...");
-  const { data, error } = await db.from("posts")..select("*, replies(*)")
+  const { data, error } = await db.from("posts").select("*, replies(*)")
     .order("created_at", { ascending: false }).limit(50);
   if (error) { showStatus("Database error: " + error.message, true); return; }
   const savedPrivate = JSON.parse(localStorage.getItem("private_posts") || "[]");
