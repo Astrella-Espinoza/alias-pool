@@ -96,7 +96,7 @@ async function enterFeed() {
   await loadPosts();
 }
 document.getElementById("enterFeedBtn").addEventListener("click", enterFeed);
-document.getElementById("switchIdentityBtn").addEventListener("click", () => {
+document.getElementById("switchIdentityBtn")?.addEventListener("click", () => {
   feedScreen.style.display = "none";
   signupScreen.style.display = "block";
   document.body.style.placeItems = "center";
