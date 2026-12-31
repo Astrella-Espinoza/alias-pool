@@ -196,6 +196,8 @@ function renderPosts() {
       </div>
       <div class="post-body">${escapeHTML(post.text)}</div>
       <div class="post-actions">${actions}</div>
+      ${repliesHTML}
+    
     `;
 
     // THIS LINE WAS MISSING:
