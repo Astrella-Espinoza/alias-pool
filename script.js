@@ -170,6 +170,21 @@ function renderPosts() {
       : `<button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button>
          <button type="button" class="react-btn ${votes.same ? "voted" : ""}" data-id="${post.id}" data-type="same">Unfortunately Same (${post.same_count || 0})</button>
          <button type="button" class="react-btn ${votes.unhinged ? "voted" : ""}" data-id="${post.id}" data-type="unhinged">Seek Help (${post.unhinged_count || 0})</button>`;
+    const sortedReplies = (post.replies || []).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    const repliesHTML = post.isPrivate ? "" : `
+      <div class="replies-section" style="margin-top: 12px; padding-top: 10px; border-top: 2px dashed #e4e4e7;">
+        ${sortedReplies.map(r => `
+          <div style="background: #f4f4f5; padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; font-size: 0.9em;">
+            <strong>${escapeHTML(r.author)}</strong> <span style="color: #71717a;">${escapeHTML(r.handle)} • ${timeAgo(r.created_at)}</span>
+            <div style="margin-top: 2px;">${escapeHTML(r.text)}</div>
+          </div>
+        `).join("")}
+        <div style="display: flex; gap: 6px; margin-top: 8px;">
+          <input type="text" class="reply-input" placeholder="Add an unhelpful reply..." style="flex: 1; padding: 6px 10px; border: 2px solid #000; border-radius: 6px;" />
+          <button type="button" class="reply-submit-btn" data-post-id="${post.id}" style="padding: 6px 12px; background: #fde047; border: 2px solid #000; border-radius: 6px; font-weight: bold; cursor: pointer;">Reply</button>
+        </div>
+      </div>
+    `;
 
     card.innerHTML = `
       <div class="post-header">
