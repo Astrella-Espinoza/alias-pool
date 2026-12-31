@@ -89,6 +89,24 @@ document.getElementById("customNameInput").addEventListener("keydown", (e) => { 
 async function enterFeed() {
   const name = localStorage.getItem("site_name"), handle = localStorage.getItem("site_handle");
   if (!name || !handle) return;
+
+  const cleanHandle = handle.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const fakeEmail = `${cleanHandle}@aliaspool.local`;
+  const autoPassword = `pass_${cleanHandle}_999`;
+
+  let { error } = await db.auth.signInWithPassword({
+    email: fakeEmail,
+    password: autoPassword,
+  });
+
+  if (error) {
+    await db.auth.signUp({
+      email: fakeEmail,
+      password: autoPassword,
+      options: { data: { display_name: name, handle: handle } },
+    });
+  }
+
   document.getElementById("feedUserName").textContent = name;
   document.getElementById("feedUserHandle").textContent = handle;
   signupScreen.style.display = "none";
@@ -96,6 +114,7 @@ async function enterFeed() {
   document.body.style.placeItems = "start center";
   await loadPosts();
 }
+
 document.getElementById("enterFeedBtn").addEventListener("click", enterFeed);
 document.getElementById("switchIdentityBtn")?.addEventListener("click", () => {
   feedScreen.style.display = "none";
