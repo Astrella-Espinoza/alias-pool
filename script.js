@@ -3,9 +3,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_m8x_WatKwTgaKIN2M6BCDw_zmo2Bry7";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const firstNames = ["Barnaby", "Greta", "Bartholomew", "Brenda", "Reginald", "Cornelius", "Trixie", "Agatha", "Mortimer", "Ethel", "Clive", "Claudia", "Claude", "Freitag", "Dolores", "Michael", "Harry", "Barry", "Carrie", "Tristan", "Eliot", "Astrella", "Anastasia", "Sehi", "Nora", "Toby", "Seshi", "Ivan", "Justa", "Mirek", "Otis", "Ira", "Hermione", "Tommy", "Estella", "Lilliam", "Vivien", "Celeste", "Melanie", "Madonna"];
-const middleNames = ['"Unlimited"', "Von", "P.", "The Unbothered", "McGee", "Q.", "O'Possum", "B.", "Dangerfield", "Mildred", "Astrella", "Alice", "Jane", "John", "Coralina", "E.", "N.", "M.", "Jean"];
-const lastNames = ["Wigglesworth", "Pumpernickel", "Crumbs", "Stankowski", "Jenkins", "Noodle", "Merriweather", "Bumble", "Socks", "Tupperware", "Scheunen", "Jackson", "Fanshaw", "Espinoza", "Winter", "Bodnoy", "No", "Eno", "Nood", "Shied", "Ghoost", "Rant", "Othing", "Ndom", "Umbridge", "Granger", "Feathers"];
+const firstNames = ["Barnaby", "Greta", "Bartholomew", "Brenda", "Reginald", "Cornelius", "Trixie", "Agatha", "Mortimer", "Ethel", "Clive", "Claudia", "Claude", "Freitag", "Dolores", "Michael", "Harry", "Barry", "Carrie", "Tristan", "Eliot", "Astrella", "Anastasia", "Sehi", "Nora", "Toby", "Seshi", "Ivan", "Justa", "Mirek", "Otis", "Ira", "Hermione", "Tommy", "Estella", "Lilliam", "Vivien", "Celeste", "Melanie", "Madonna", "Justice", "Justicia"];
+const middleNames = ['"Unlimited"', "Von", "P.", "The Unbothered", "McGee", "Q.", "O'Possum", "B.", "Dangerfield", "Mildred", "Astrella", "Alice", "Jane", "John", "Coralina", "E.", "N.", "M.", "Jean", "Seraphina", "Aurelia", "Genevieve", "Julian", "Vesper", "Wren", "Quinn", "Pleasance"];
+const lastNames = ["Wigglesworth", "Pumpernickel", "Crumbs", "Stankowski", "Jenkins", "Noodle", "Merriweather", "Bumble", "Socks", "Tupperware", "Scheunen", "Jackson", "Fanshaw", "Espinoza", "Winter", "Bodnoy", "No", "Eno", "Nood", "Shied", "Ghoost", "Rant", "Othing", "Ndom", "Umbridge", "Granger", "Feathers", "Copyright", "Woolworth"];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const signupScreen = document.getElementById("signupScreen");
