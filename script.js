@@ -147,6 +147,23 @@ function renderPosts() {
 document.getElementById("submitPostBtn").addEventListener("click", async () => {
   const input = document.getElementById("postInput"), btn = document.getElementById("submitPostBtn"), text = input.value.trim();
   if (!text) return;
+  if (document.getElementById("postVisibility").value === "private") {
+  const saved = JSON.parse(localStorage.getItem("private_posts") || "[]");
+  saved.unshift({
+    id: Date.now(),
+    author: localStorage.getItem("site_name") || "Anonymous",
+    handle: localStorage.getItem("site_handle") || "@guest000",
+    category: document.getElementById("postCategory").value,
+    text,
+    created_at: new Date().toISOString(),
+    isPrivate: true
+  });
+  localStorage.setItem("private_posts", JSON.stringify(saved));
+  input.value = "";
+  await loadPosts();
+  return;
+}
+
   btn.disabled = true; btn.textContent = "Posting...";
   const { error } = await db.from("posts").insert([{
     author: localStorage.getItem("site_name") || "Anonymous",
