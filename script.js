@@ -204,6 +204,24 @@ function renderPosts() {
 }
 
 document.getElementById("postsList").addEventListener("click", async (e) => {
+    const replyBtn = e.target.closest(".reply-submit-btn");
+  if (replyBtn) {
+    const postId = Number(replyBtn.dataset.postId);
+    const input = replyBtn.previousElementSibling;
+    const text = input.value.trim();
+    if (!text) return;
+    replyBtn.disabled = true;
+    const { error } = await db.from("replies").insert([{
+      post_id: postId,
+      author: localStorage.getItem("site_name") || "Anonymous",
+      handle: localStorage.getItem("site_handle") || "@guest000",
+      text
+    }]);
+    if (error) { showStatus("Failed to reply: " + error.message, true); replyBtn.disabled = false; }
+    else { await loadPosts(); }
+    return;
+  }
+
   const btn = e.target.closest(".react-btn");
   if (!btn) return;
 
