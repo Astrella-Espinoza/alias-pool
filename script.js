@@ -106,7 +106,7 @@ async function loadPosts() {
   const { data, error } = await db.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
   if (error) { showStatus("Database error: " + error.message, true); return; }
   const savedPrivate = JSON.parse(localStorage.getItem("private_posts") || "[]");
-allPosts = [...savedPrivate, ...(data || []) 
+allPosts = [...savedPrivate, ...(data || [])];
   allPosts.length === 0 ? showStatus("No entries yet. Be the first to complain!") : hideStatus();
   renderPosts();
 }
