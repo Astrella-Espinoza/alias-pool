@@ -2,6 +2,33 @@ const SUPABASE_URL = "https://jmxrtayputamhpvpayhf.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpteHJ0YXlwdXRhbWhwdnBheWhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MDQzOTksImV4cCI6MjExNDI4MDM5OX0.pm_Df0erpzVMeJPMd4P5FHfj1WIdl5a8rrvCC3dXJQ8";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// 1. Grab the funny name from your input/generator (e.g., "Barnaby Pickle Pants")
+const funnyName = document.getElementById('funny-name-input').value;
+const password = document.getElementById('password-input').value;
+
+// 2. Turn "Barnaby Pickle Pants" into "barnabypicklepants@notes.local"
+const cleanUsername = funnyName.toLowerCase().replace(/[^a-z0-9]/g, '');
+const fakeEmail = `${cleanUsername}@notes.local`;
+
+// 3. Sign Up (when they first create their account)
+async function handleSignUp() {
+  const { data, error } = await supabase.auth.signUp({
+    email: fakeEmail,
+    password: password,
+    options: {
+      // Save the nicely formatted funny name as their display name/author tag!
+      data: { display_name: funnyName } 
+    }
+  });
+}
+
+// 4. Sign In Later (they just type their funny name + password)
+async function handleSignIn() {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: fakeEmail,
+    password: password,
+  });
+}
 
 
 const firstNames = ["Barnaby", "Greta", "Bartholomew", "Brenda", "Reginald", "Cornelius", "Trixie", "Agatha", "Mortimer", "Ethel", "Clive", "Claudia", "Claude", "Freitag", "Dolores", "Michael", "Harry", "Barry", "Carrie", "Tristan", "Eliot", "Astrella", "Anastasia", "Sehi", "Nora", "Toby", "Seshi", "Ivan", "Justa", "Mirek", "Otis", "Ira", "Hermione", "Tommy", "Estella", "Lilliam", "Vivien", "Celeste", "Melanie", "Madonna", "Justice", "Justicia"];
