@@ -314,3 +314,100 @@ document.getElementById("filterBar").addEventListener("click", (e) => {
 if (localStorage.getItem("site_name") && localStorage.getItem("site_handle")) {
   enterFeed();
 }
+document.getElementById("saveAliasBtn")?.addEventListener("click", () => {
+  const name = fullNameEl.textContent;
+  const handle = handleEl.textContent;
+  if (!name || !handle) return;
+
+  const saved = JSON.parse(localStorage.getItem("hall_of_fame") || "[]");
+  if (!saved.some((item) => item.name === name)) {
+    saved.unshift({ name, handle });
+    localStorage.setItem("hall_of_fame", JSON.stringify(saved));
+  }
+  const btn = document.getElementById("saveAliasBtn");
+  btn.textContent = "Saved!";
+  setTimeout(() => (btn.textContent = "Save to Hall of Fame"), 1200);
+});
+
+function renderDirectory() {
+  const hofList = document.getElementById("hallOfFameList");
+  const citizensList = document.getElementById("activeCitizensList");
+  const saved = JSON.parse(localStorage.getItem("hall_of_fame") || "[]");
+
+  hofList.innerHTML = saved.length === 0
+    ? `<p style="color: #71717a; font-size: 0.9em;">No saved aliases yet. Click "Save to Hall of Fame" when you roll a good one!</p>`
+    : saved.map((a, idx) => `
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; background: #f4f4f5; border-radius: 6px; margin-bottom: 6px;">
+        <div><strong>${escapeHTML(a.name)}</strong> <span style="color: #71717a; font-size: 0.85em;">${escapeHTML(a.handle)}</span></div>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="use-saved-alias" data-idx="${idx}" style="width: auto; padding: 4px 10px; background: #fde047; font-size: 0.85em;">Use</button>
+          <button type="button" class="del-saved-alias" data-idx="${idx}" style="width: auto; padding: 4px 8px; background: #fda4af; font-size: 0.85em;">X</button>
+        </div>
+      </div>
+    `).join("");
+
+  const peopleMap = new Map();
+  allPosts.forEach((p) => {
+    if (!p.isPrivate) {
+      const key = `${p.author}|${p.handle}`;
+      const entry = peopleMap.get(key) || { author: p.author, handle: p.handle, posts: 0, replies: 0 };
+      entry.posts++;
+      peopleMap.set(key, entry);
+    }
+    (p.replies || []).forEach((r) => {
+      const key = `${r.author}|${r.handle}`;
+      const entry = peopleMap.get(key) || { author: r.author, handle: r.handle, posts: 0, replies: 0 };
+      entry.replies++;
+      peopleMap.set(key, entry);
+    });
+  });
+
+  const citizens = Array.from(peopleMap.values());
+  citizensList.innerHTML = citizens.length === 0
+    ? `<p style="color: #71717a; font-size: 0.9em;">No public posts yet.</p>`
+    : citizens.map((c) => `
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #e4e4e7;">
+        <div><strong>${escapeHTML(c.author)}</strong> <span style="color: #71717a; font-size: 0.85em;">${escapeHTML(c.handle)}</span></div>
+        <span style="font-size: 0.8em; background: #e4e4e7; padding: 2px 8px; border-radius: 99px;">${c.posts} posts • ${c.replies} replies</span>
+      </div>
+    `).join("");
+}
+
+document.getElementById("toggleDirectoryBtn")?.addEventListener("click", () => {
+  const dir = document.getElementById("directoryView");
+  const posts = document.getElementById("postsList");
+  const btn = document.getElementById("toggleDirectoryBtn");
+  const isOpen = dir.style.display === "block";
+
+  if (isOpen) {
+    dir.style.display = "none";
+    posts.style.display = "block";
+    btn.textContent = "Alias Directory";
+  } else {
+    renderDirectory();
+    dir.style.display = "block";
+    posts.style.display = "none";
+    btn.textContent = "Back to Feed";
+  }
+});
+
+document.getElementById("hallOfFameList")?.addEventListener("click", (e) => {
+  const saved = JSON.parse(localStorage.getItem("hall_of_fame") || "[]");
+  const useBtn = e.target.closest(".use-saved-alias");
+  if (useBtn) {
+    const chosen = saved[Number(useBtn.dataset.idx)];
+    if (!chosen) return;
+    localStorage.setItem("site_name", chosen.name);
+    localStorage.setItem("site_handle", chosen.handle);
+    document.getElementById("feedUserName").textContent = chosen.name;
+    document.getElementById("feedUserHandle").textContent = chosen.handle;
+    document.getElementById("toggleDirectoryBtn").click();
+    return;
+  }
+  const delBtn = e.target.closest(".del-saved-alias");
+  if (delBtn) {
+    saved.splice(Number(delBtn.dataset.idx), 1);
+    localStorage.setItem("hall_of_fame", JSON.stringify(saved));
+    renderDirectory();
+  }
+});
