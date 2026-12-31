@@ -143,16 +143,6 @@ function renderPosts() {
     const badge = post.isPrivate
   ? `<span class="tag" style="background:#e4e4e7">Private</span>`
   : `<span class="tag ${meta.cls}">${meta.text}</span>`;
-    document.getElementById("postsList").addEventListener("click", async (e) => {
-  const delBtn = e.target.closest("[data-del]");
-  if (!delBtn) return;
-
-  const saved = JSON.parse(localStorage.getItem("private_posts") || "[]");
-  localStorage.setItem("private_posts", JSON.stringify(saved.filter((p) => p.id !== Number(delBtn.dataset.del))));
-  await loadPosts();
-});
-    
-
 const actions = post.isPrivate
   ? `<button type="button" class="react-btn" data-del="${post.id}" style="background:#fda4af">Delete</button>`
   : `<button type="button" class="react-btn ${votes.valid ? "voted" : ""}" data-id="${post.id}" data-type="valid">Valid (${post.valid_count || 0})</button>
