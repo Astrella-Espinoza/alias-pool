@@ -125,7 +125,11 @@
     <div id="statusBox" class="status-msg" style="display: none;"></div>
     <div id="postsList" style="display: flex; flex-direction: column; gap: 16px;"></div>
   </div>
-
+<pre id="err" style="background:#fee2e2;color:#991b1b;padding:10px;display:none;white-space:pre-wrap;"></pre>
+<script>
+  window.onerror = (m, s, l) => { const e = document.getElementById("err"); e.style.display = "block"; e.textContent += m + " (line " + l + ")\n"; };
+</script>
+  
   <script src="script.js"></script>
 </body>
 </html>
