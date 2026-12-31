@@ -274,3 +274,6 @@ document.getElementById("filterBar").addEventListener("click", (e) => {
   currentFilter = pill.dataset.filter;
   renderPosts();
 });
+if (localStorage.getItem("site_name") && localStorage.getItem("site_handle")) {
+  enterFeed();
+}
