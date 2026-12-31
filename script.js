@@ -284,6 +284,12 @@ document.getElementById("submitPostBtn").addEventListener("click", async () => {
   input.value = "";
   await loadPosts();
 });
+<div id="directoryView" class="box" style="display: none; margin-bottom: 16px;">
+  <h3 style="margin-top: 0;">My Saved Hall of Fame</h3>
+  <div id="hallOfFameList" style="margin-bottom: 18px;"></div>
+  <h3 style="margin-top: 0;">Active Citizens of Alias Pool</h3>
+  <div id="activeCitizensList"></div>
+</div>
 
 document.getElementById("postsList").addEventListener("click", async (e) => {
   const btn = e.target.closest(".react-btn");
